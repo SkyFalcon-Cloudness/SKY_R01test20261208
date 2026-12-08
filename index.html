@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 全球與台灣影音傳播媒體 AI 應用大趨勢 | 互動戰情室</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Orbitron (Sci-Fi Display), JetBrains Mono (Data), Noto Sans TC (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                        display: ['Orbitron', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#020612',
+                            900: '#060d1f',
+                            800: '#0c1833',
+                            700: '#13244a',
+                        },
+                        neon: {
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            purple: '#a855f7',
+                            pink: '#ff2a85',
+                            amber: '#f59e0b',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 科幻背景網格與微光掃描效果 */
+        body {
+            background-color: #020612;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* 玻璃擬態 HUD 卡片 */
+        .hud-card {
+            background: linear-gradient(145deg, rgba(12, 24, 51, 0.72), rgba(6, 13, 31, 0.88));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 240, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            position: relative;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+        }
+
+        .hud-card:hover {
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 10px 36px rgba(0, 240, 255, 0.1), inset 0 1px 0 rgba(0, 240, 255, 0.15);
+        }
+
+        /* HUD 四角科技框線裝飾 */
+        .hud-corner::before,
+        .hud-corner::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+        }
+        .hud-corner::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #00f0ff;
+            border-left: 2px solid #00f0ff;
+            border-top-left-radius: 0.75rem;
+        }
+        .hud-corner::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #a855f7;
+            border-right: 2px solid #a855f7;
+            border-bottom-right-radius: 0.75rem;
+        }
+
+        /* 霓虹文字微光 */
+        .glow-cyan {
+            text-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+        }
+        .glow-pink {
+            text-shadow: 0 0 14px rgba(255, 42, 133, 0.55);
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020612;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+
+        /* Mermaid 容器樣式調整 */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 掃描光條動畫 */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .scan-effect::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.35), transparent);
+            animation: scanline 7s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-neon-cyan/30 selection:text-neon-cyan">
+
+    <!-- 頂部滾動進度條 -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink z-50 transition-all duration-100" style="width: 0%;"></div>
+
+    <!-- 頂部固定科幻導航列 -->
+    <header class="sticky top-0 z-40 bg-space-950/80 backdrop-blur-md border-b border-neon-cyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-neon-cyan/10 border border-neon-cyan/50 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.25)]">
+                        <i data-lucide="cpu" class="w-5 h-5 text-neon-cyan"></i>
+                    </div>
+                    <div>
+                        <div class="font-display text-sm sm:text-base font-bold tracking-wider text-white">MEDIA.AI <span class="text-neon-cyan">2027</span></div>
+                        <div class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">Global & Taiwan Intelligence HUD</div>
+                    </div>
+                </div>
+
+                <!-- 桌面導航連結 -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-medium">
+                    <a href="#macro" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">01 宏觀K型分化</a>
+                    <a href="#adtech" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">02 廣告與代理AI</a>
+                    <a href="#models" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">03 後Sora與算力</a>
+                    <a href="#trust" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">04 垃圾內容與信任</a>
+                    <a href="#compliance" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">05 合規與台灣</a>
+                    <a href="#roadmap" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-neon-cyan hover:bg-neon-cyan/10 transition">06 2029藍圖</a>
+                </nav>
+
+                <!-- 行動端選單按鈕 -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-neon-cyan/30 text-neon-cyan hover:bg-neon-cyan/10" aria-label="開啟導航選單">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 行動端展開選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-space-900/95 border-b border-neon-cyan/20 px-4 pt-2 pb-4 space-y-1 text-sm">
+            <a href="#macro" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">01 宏觀市場與 K 型分化</a>
+            <a href="#adtech" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">02 生成式影音廣告與代理型 AI</a>
+            <a href="#models" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">03 後 Sora 時代算力與多模型分工</a>
+            <a href="#trust" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">04 AI 垃圾內容清剿與信任赤字</a>
+            <a href="#compliance" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">05 全球合規鐵籠與台灣媒體實證</a>
+            <a href="#roadmap" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-neon-cyan/10 hover:text-neon-cyan">06 2027-2029 技術堆疊與行動藍圖</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- ==================== HERO 戰情總覽 ==================== -->
+        <section class="relative pt-4 pb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-cyan/10 border border-neon-cyan/40 text-neon-cyan font-mono text-xs mb-4">
+                <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+                DATA SYNC: 2026.12 // 工業化落地紀元啟動
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+                2027 全球與台灣影音傳播媒體 <br class="hidden sm:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-blue-400 to-neon-purple glow-cyan">AI 應用大趨勢與未來戰略預測</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-4xl leading-relaxed mb-8">
+                經歷 2026 年的「現實校正期」後，全球影音媒體 AI 應用正式告別純粹炫技與免費補貼，全面跨入以<strong class="text-neon-cyan">單位經濟效益（Unit Economics）</strong>、<strong class="text-neon-purple">多模型管線協作</strong>與<strong class="text-emerald-400">可驗證真實性（Verifiable Authenticity）</strong>為核心的工業化階段。
+            </p>
+
+            <!-- 四大核心 KPI 卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="hud-card hud-corner rounded-xl p-5 overflow-hidden scan-effect">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                        <span>GLOBAL E&M 2027F</span>
+                        <i data-lucide="globe" class="w-4 h-4 text-neon-cyan"></i>
+                    </div>
+                    <div class="font-display text-3xl font-black text-white glow-cyan">$3.8 兆</div>
+                    <div class="text-xs text-neon-cyan font-mono mt-1">YoY +3.3% | 2030達 $4.2T</div>
+                    <p class="text-xs text-slate-400 mt-2">傳統電視年減 1.1%，OTT 與 AVOD 強勁擴張。</p>
+                </div>
+
+                <div class="hud-card hud-corner rounded-xl p-5">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                        <span>K-SHAPED CAPTURE</span>
+                        <i data-lucide="trending-up" class="w-4 h-4 text-neon-purple"></i>
+                    </div>
+                    <div class="font-display text-3xl font-black text-white">74%</div>
+                    <div class="text-xs text-neon-purple font-mono mt-1">前 20% 領先企業囊括收益</div>
+                    <p class="text-xs text-slate-400 mt-2">AI 領先者績效達同業 7.2 倍，商模重塑機率高 2.6 倍。</p>
+                </div>
+
+                <div class="hud-card hud-corner rounded-xl p-5">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                        <span>GEN-AI VIDEO ADS</span>
+                        <i data-lucide="clapperboard" class="w-4 h-4 text-neon-amber"></i>
+                    </div>
+                    <div class="font-display text-3xl font-black text-white">43%</div>
+                    <div class="text-xs text-neon-amber font-mono mt-1">2027 數位影音廣告創意滲透</div>
+                    <p class="text-xs text-slate-400 mt-2">IAB 預測從 2026 年的 33% 躍升，66% 買家導入代理型 AI。</p>
+                </div>
+
+                <div class="hud-card hud-corner rounded-xl p-5">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                        <span>AI NEWS TRUST</span>
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-neon-pink"></i>
+                    </div>
+                    <div class="font-display text-3xl font-black text-neon-pink glow-pink">20%</div>
+                    <div class="text-xs text-neon-pink font-mono mt-1">遠低於整體新聞基準 37%</div>
+                    <p class="text-xs text-slate-400 mt-2">TikTok 新用戶推薦高達 59% 為 AI 垃圾片，引發信任危機。</p>
+                </div>
+            </div>
+
+            <!-- 2026年底四大結構性轉折橫幅 -->
+            <div class="hud-card rounded-xl p-4 sm:p-5 border-neon-purple/30">
+                <div class="text-xs font-mono text-neon-purple uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i data-lucide="zap" class="w-4 h-4"></i> 截至 2026 年 12 月：四大結構性轉折已然成形
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-space-950/70 p-3 rounded-lg border border-slate-800">
+                        <span class="font-mono text-neon-pink font-bold">[轉折 01] Sora 退場</span>
+                        <p class="text-slate-300 mt-1">OpenAI 分階段關閉 Sora 消費端與 API，宣告獨立消費級 AI 影音燒錢商模遇挫。</p>
+                    </div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border border-slate-800">
+                        <span class="font-mono text-neon-amber font-bold">[轉折 02] 廣告 AI 化</span>
+                        <p class="text-slate-300 mt-1">IAB 預測 2027 年 43% 數位影音廣告導入生成式 AI，代理型 AI 接管程式化採購。</p>
+                    </div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border border-slate-800">
+                        <span class="font-mono text-neon-cyan font-bold">[轉折 03] 歐盟執法到期</span>
+                        <p class="text-slate-300 mt-1">歐盟《AI 法案》第 50 條透明標示最後寬限期於 2026/12/2 屆滿，進入強制執法。</p>
+                    </div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border border-slate-800">
+                        <span class="font-mono text-emerald-400 font-bold">[轉折 04] 台灣法制到位</span>
+                        <p class="text-slate-300 mt-1">台灣《AI 基本法》、數發部風險框架與 NCC 廣電製播新聞 AI 指引於 2026 年相繼上路。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 01 宏觀市場格局 ==================== -->
+        <section id="macro" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-cyan/20 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-neon-cyan tracking-widest">MODULE 01 // MACRO ECONOMICS</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">宏觀市場格局：高成長表象下的「K 型價值分化」</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">資料來源：PwC / 5大主流市調機構</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 圖表 1A: 五大市調機構市場估值 -->
+                <div class="hud-card rounded-xl p-5 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white">全球媒體與娛樂 AI 市場規模估值</h3>
+                            <p class="text-xs text-slate-400">2025 基準 vs. 2026 估值（單位：十億美元 USD B）</p>
+                        </div>
+                        <span class="text-xs font-mono text-neon-cyan bg-neon-cyan/10 px-2.5 py-1 rounded border border-neon-cyan/30">CAGR 20.5%–26.1%</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartMarketSize"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="bg-space-950/60 p-2 rounded-lg">
+                            <div class="text-slate-400">北美市占 (2025)</div>
+                            <div class="font-mono font-bold text-neon-cyan text-sm">38.7%</div>
+                        </div>
+                        <div class="bg-space-950/60 p-2 rounded-lg">
+                            <div class="text-slate-400">亞太 CAGR (最快)</div>
+                            <div class="font-mono font-bold text-emerald-400 text-sm">29.4%</div>
+                        </div>
+                        <div class="bg-space-950/60 p-2 rounded-lg">
+                            <div class="text-slate-400">AVOD 串流 CAGR</div>
+                            <div class="font-mono font-bold text-neon-purple text-sm">+9.4%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 圖表 1B: 企業價值鏈各環節 AI 導入率 (可切換長條圖/雷達圖) -->
+                <div class="hud-card rounded-xl p-5 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white">2026 企業價值鏈 AI 規模化導入率</h3>
+                            <p class="text-xs text-slate-400">全球領先者 vs. 全球其他 vs. 香港/區域其他企業 (%)</p>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-space-950 p-1 border border-slate-700 text-xs font-mono">
+                            <button id="btnValueBar" class="px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan font-bold transition">長條圖</button>
+                            <button id="btnValueRadar" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition">雷達圖</button>
+                        </div>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartValueChain"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 pt-3 border-t border-slate-800 leading-relaxed">
+                        <strong class="text-neon-cyan">結構性矛盾：</strong>歐盟媒體業 AI 採用率已達 56.2%、全球 86% 創作者使用生成式 AI，但僅買單點外掛工具難以構成護城河，全球領先者在四大環節規模化導入皆破 40%，形成前 20% 企業奪取 74% 經濟收益的馬太效應。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02 商業變現與代理型 AI ==================== -->
+        <section id="adtech" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-cyan/20 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-neon-amber tracking-widest">MODULE 02 // MONETIZATION & AGENTIC AI</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">商業變現主戰場：生成式影音廣告與代理型 AI 採購</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">資料來源：IAB 2026 數位影音廣告報告</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 圖表 2A: 美國數位影音廣告支出趨勢 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white">美國數位影音廣告支出趨勢 (2021–2026E)</h3>
+                            <p class="text-xs text-slate-400">單位：十億美元 (USD B)，2026E 達 $81.9B (+11% YoY)</p>
+                        </div>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartAdSpend"></canvas>
+                    </div>
+                </div>
+
+                <!-- 圖表 2B: 2026E 三大管道拆解 & GenAI 創意滲透 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1">2026E 管道洗牌與 GenAI 滲透躍升</h3>
+                        <p class="text-xs text-slate-400 mb-3">社群影音於 2025 年超車 CTV，擴大領先至 39.0%</p>
+                        <div class="relative h-44 w-full">
+                            <canvas id="chartAdChannels"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800">
+                        <div class="text-xs font-mono text-neon-amber mb-2">生成式 AI 影音廣告創意滲透率</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-slate-400">2025</span>
+                                <div class="flex-1 bg-space-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                    <div class="bg-slate-500 h-full rounded-full" style="width: 48%"></div>
+                                </div>
+                                <span class="w-10 text-right text-slate-300">24%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-neon-cyan">2026</span>
+                                <div class="flex-1 bg-space-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                    <div class="bg-neon-cyan h-full rounded-full shadow-[0_0_10px_#00f0ff]" style="width: 66%"></div>
+                                </div>
+                                <span class="w-10 text-right text-neon-cyan font-bold">33%</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-neon-amber font-bold">2027F</span>
+                                <div class="flex-1 bg-space-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                    <div class="bg-gradient-to-r from-neon-amber to-neon-pink h-full rounded-full shadow-[0_0_10px_#f59e0b]" style="width: 86%"></div>
+                                </div>
+                                <span class="w-10 text-right text-neon-amber font-bold">43%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 圖表 2C: 代理型 AI 買家鴻溝 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white">代理型 AI 核心場景導入率：大型 vs. 中小型買家</h3>
+                            <p class="text-xs text-slate-400">大型買家 (年支出 ≥$50M) 導入率達 6–7 成，形成最高 +37pp 技術鴻溝</p>
+                        </div>
+                        <span class="text-xs font-mono text-neon-purple bg-neon-purple/10 px-2.5 py-1 rounded border border-neon-purple/30">96% 看好代理型 AI</span>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartAgenticGap"></canvas>
+                    </div>
+                </div>
+
+                <!-- 廣告二階效應洞察卡 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-4 flex flex-col justify-between space-y-3">
+                    <div class="text-xs font-mono text-neon-cyan uppercase tracking-wider">2027 商業變現三大二階效應</div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border-l-2 border-neon-pink">
+                        <div class="text-sm font-bold text-white">59% 買家不信任外部 CTV 品質</div>
+                        <p class="text-xs text-slate-400 mt-1">45% 因無法交付具體商業成果而終止串流合作，迫使平台轉向可驗證 AI 歸因。</p>
+                    </div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border-l-2 border-neon-amber">
+                        <div class="text-sm font-bold text-white">96% 中小企業對現狀不滿意</div>
+                        <p class="text-xs text-slate-400 mt-1">急需 ROI 實證 (46%) 與 DSP 無縫整合 (42%) 的「一鍵式代理工作流」。</p>
+                    </div>
+                    <div class="bg-space-950/70 p-3 rounded-lg border-l-2 border-emerald-400">
+                        <div class="text-sm font-bold text-white">AI 對話助理廣告達 $1B ARR</div>
+                        <p class="text-xs text-slate-400 mt-1">ChatGPT 2026/2 啟動廣告測試，8 月底即達成 10 億美元年化營收運行率。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03 後 Sora 時代算力與多模型分工 ==================== -->
+        <section id="models" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-cyan/20 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-neon-purple tracking-widest">MODULE 03 // COMPUTE ECONOMICS & MULTI-MODEL</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">算力經濟學洗牌：後 Sora 時代的多模型按鏡頭分工</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">資料來源：AI Business Weekly / Oxyy / VMEG</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 圖表 3A: AI 影片生成 API 每秒定價 -->
+                <div class="hud-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-white">2026 年底 AI 影片生成 API 每秒定價對比</h3>
+                            <p class="text-xs text-slate-400">單位：美元/秒（標示 Sora 2 $0.10 歷史基準與旗艦區間）</p>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded border border-emerald-400/30">標配原生音訊</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartApiPricing"></canvas>
+                    </div>
+                </div>
+
+                <!-- 圖表 3B: 多語系在地化每分鐘成本 (Log Scale) -->
+                <div class="hud-card rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-white">2026 影音多語系在地化每分鐘成本區間</h3>
+                            <p class="text-xs text-slate-400">對數刻度 Log Scale（單位：美元/分鐘，單一語系）</p>
+                        </div>
+                        <span class="text-xs font-mono text-neon-cyan bg-neon-cyan/10 px-2 py-1 rounded border border-neon-cyan/30">時程縮短 60–80%</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chartDubbingCost"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mermaid 流程圖 1：多模型按鏡頭路由與混合配音管線 -->
+            <div class="hud-card rounded-xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="git-branch" class="w-4 h-4 text-neon-cyan"></i>
+                            2027 工業級影音製作管線：多模型按鏡頭路由（Pick by Shot）與混合配音流
+                        </h3>
+                        <p class="text-xs text-slate-400">放棄押注單一「萬能模型」，依鏡頭規格、成本與合規需求動態路由 API（Mermaid 動態架構圖）</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-neon-purple border border-neon-purple/40 px-2 py-0.5 rounded">MERMAID FLOW</span>
+                </div>
+                <div class="mermaid bg-space-950/60 rounded-lg border border-slate-800/80">
+flowchart LR
+    A[("腳本拆解與預算建模<br/>AI 前期分析")] --> B{"多模型 API 閘道<br/>按鏡頭路由 Router"}
+    B -->|4K原生音畫主鏡頭| C["Google Veo 3.1<br/>$0.05–$0.60/秒"]
+    B -->|影格級微調/VFX| D["Runway Gen-4.5<br/>$0.12/秒 精細控鏡"]
+    B -->|高頻社群/微短劇| E["Kling 3.0/4.0<br/>Gemini Flash / Grok"]
+    B -->|資料自主/批次低價| F["CogVideoX-3 / Wan 3.0<br/>開源與按次計費"]
+    C & D & E & F --> G["後製 AI 技術品管 QC<br/>省合成師 15–20% 工時"]
+    G --> H{"多語系在地化分層"}
+    H -->|UGC / 微短劇| I["自助式 AI 配音<br/>$0.5–$2.7/分"]
+    H -->|長片 / 新聞 / 紀錄片| J["託管式 AI 混合配音<br/>$20–$150/分 + 雙語編審"]
+    I & J --> K[("多平台合規上架<br/>發行提速 60–80%")]
+
+    style A fill:#0c1833,stroke:#00f0ff,stroke-width:2px,color:#fff
+    style B fill:#1e1b4b,stroke:#a855f7,stroke-width:2px,color:#fff
+    style C fill:#06283d,stroke:#38bdf8,color:#e0f2fe
+    style D fill:#06283d,stroke:#38bdf8,color:#e0f2fe
+    style E fill:#06283d,stroke:#38bdf8,color:#e0f2fe
+    style F fill:#06283d,stroke:#38bdf8,color:#e0f2fe
+    style G fill:#0f172a,stroke:#10b981,color:#d1fae5
+    style H fill:#1e1b4b,stroke:#f59e0b,stroke-width:2px,color:#fff
+    style I fill:#172554,stroke:#60a5fa,color:#dbeafe
+    style J fill:#172554,stroke:#00f0ff,stroke-width:2px,color:#fff
+    style K fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
+                </div>
+            </div>
+
+            <!-- 互動式主流 AI 影音生成模型比較表 -->
+            <div class="hud-card rounded-xl p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">2026 年底主流 AI 影音模型矩陣（互動篩選）</h3>
+                        <p class="text-xs text-slate-400">點選篩選標籤快速比對技術強項、定價門檻與 2027 最佳定位</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono" id="model-filters">
+                        <button data-filter="all" class="model-filter-btn px-3 py-1.5 rounded-lg bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/50 font-bold">全部模型</button>
+                        <button data-filter="flagship" class="model-filter-btn px-3 py-1.5 rounded-lg bg-space-950 text-slate-400 border border-slate-700 hover:text-white">高階/影視後製</button>
+                        <button data-filter="volume" class="model-filter-btn px-3 py-1.5 rounded-lg bg-space-950 text-slate-400 border border-slate-700 hover:text-white">高產量/性價比</button>
+                        <button data-filter="open" class="model-filter-btn px-3 py-1.5 rounded-lg bg-space-950 text-slate-400 border border-slate-700 hover:text-white">開源/合規自主</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-neon-cyan/30 text-neon-cyan font-mono text-xs uppercase bg-space-950/60">
+                                <th class="py-3 px-4">模型 / 平台</th>
+                                <th class="py-3 px-4">開發陣營</th>
+                                <th class="py-3 px-4">核心技術強項</th>
+                                <th class="py-3 px-4">公開參考計價</th>
+                                <th class="py-3 px-4">2027 最佳定位</th>
+                            </tr>
+                        </thead>
+                        <tbody id="model-table-body" class="divide-y divide-slate-800/80 text-slate-300">
+                            <!-- 由 JS 動態生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04 閱聽眾反噬與信任赤字 ==================== -->
+        <section id="trust" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-pink/30 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-neon-pink tracking-widest">MODULE 04 // AI SLOP & TRUST DEFICIT</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">閱聽眾反噬與信任赤字：「AI 垃圾內容」清剿與新聞懸崖</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">資料來源：Kapwing 2026 / Reuters Institute DNR 2026</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 圖表 4A: AI Slop 占比 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-white">短影音平台 AI 垃圾內容（AI Slop）占比</h3>
+                            <p class="text-xs text-slate-400">TikTok 兒童分類高達 57.4% 重災區，健身/音樂/時尚低於 2%</p>
+                        </div>
+                        <span class="text-xs font-mono text-neon-pink bg-neon-pink/10 px-2 py-1 rounded border border-neon-pink/30">50% Z世代封鎖</span>
+                    </div>
+                    <div class="relative h-80 w-full">
+                        <canvas id="chartAiSlop"></canvas>
+                    </div>
+                </div>
+
+                <!-- 圖表 4B & 4C: 年齡層使用率 + 信任度基準 -->
+                <div class="lg:col-span-6 flex flex-col gap-6">
+                    <div class="hud-card rounded-xl p-5 flex-1">
+                        <h3 class="text-base font-bold text-white">各年齡層每週透過 AI 聊天機器人看新聞比例</h3>
+                        <p class="text-xs text-slate-400 mb-3">全球平均由 7% 升至 10%，18–24 歲年輕族群達 17%</p>
+                        <div class="relative h-40 w-full">
+                            <canvas id="chartNewsAge"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="hud-card rounded-xl p-5 flex-1">
+                        <h3 class="text-base font-bold text-white">AI 新聞 vs. 整體新聞信任度基準對比</h3>
+                        <p class="text-xs text-slate-400 mb-3">全球整體新聞信任基準為 37%，對 AI 新聞僅 20%（英國最低 6%）</p>
+                        <div class="relative h-44 w-full">
+                            <canvas id="chartNewsTrust"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四大平台清剿紅線卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="hud-card rounded-xl p-4 border-t-2 border-t-red-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-white">YouTube</span>
+                        <span class="text-[10px] font-mono text-red-400 bg-red-500/10 px-2 py-0.5 rounded">2026.05 / 07 更新</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">主動揭露不影響營利；但批次套版、假災難、以及 AI 虛擬專家談論<strong class="text-red-400">醫療/財務/法律/政治</strong>，可整頻道取消 YPP 營利資格。</p>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 border-t-2 border-t-neon-cyan">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-white">TikTok</span>
+                        <span class="text-[10px] font-mono text-neon-cyan bg-neon-cyan/10 px-2 py-0.5 rounded">2026.07 / 11 更新</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">已為逾 30 億支影片加上 AIGC 標籤；7 月啟用政治/財務/醫療垃圾帳號偵測，11 月推公開 AI 偵測器與深偽防護。</p>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 border-t-2 border-t-blue-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-white">Meta (FB / IG)</span>
+                        <span class="text-[10px] font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">2026.03 / 12 更新</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">演算法明確獎勵原創內容；未依規定標示之寫實 AI 圖影將移出非追蹤者推薦流，累犯將導致<strong class="text-blue-400">全帳號喪失推薦曝光</strong>。</p>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 border-t-2 border-t-yellow-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-white">Snapchat Spotlight</span>
+                        <span class="text-[10px] font-mono text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded">最嚴格隔絕</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">對「100% 純 AI 生成影片」採取最嚴格推薦隔絕政策——<strong class="text-yellow-400">無論是否標示</strong>，一律不納入 Spotlight 推薦流。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 05 全球合規鐵籠與台灣實證 ==================== -->
+        <section id="compliance" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-cyan/20 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-emerald-400 tracking-widest">MODULE 05 // GLOBAL COMPLIANCE & TAIWAN REALITY</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">全球合規鐵籠、C2PA 溯源與台灣媒體轉型現況</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">資料來源：EU / CAC / NCC / AIF 2026 報告</span>
+            </div>
+
+            <!-- 互動式五大法域合規切換器 -->
+            <div class="hud-card rounded-xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">跨法域 AI 影音強制合規雷達</h3>
+                        <p class="text-xs text-slate-400">點選司法管轄區檢視核心法規、生效時程、強制義務與罰則</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono" id="region-tabs">
+                        <!-- JS 動態生成按鈕 -->
+                    </div>
+                </div>
+                <div id="region-detail" class="bg-space-950/75 rounded-xl p-5 border border-neon-cyan/25 grid grid-cols-1 md:grid-cols-3 gap-4 transition-all">
+                    <!-- JS 動態更新內容 -->
+                </div>
+            </div>
+
+            <!-- C2PA 三層防禦與台灣本土媒體實證 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 台灣媒體現況 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-7 border-neon-amber/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-2 py-0.5 rounded bg-neon-amber/20 text-neon-amber font-mono text-xs font-bold">TAIWAN SPOTLIGHT</span>
+                        <h3 class="text-base font-bold text-white">台灣本土影音與新聞媒體轉型實證（AIF 2026）</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-space-950/70 p-3.5 rounded-lg border border-slate-800">
+                            <div class="font-mono text-neon-pink text-lg font-bold">-47%</div>
+                            <div class="font-bold text-white mt-0.5">傳統媒體廣告十年劇減</div>
+                            <p class="text-slate-400 mt-1">數位成長遠不足以填補缺口，整體承受嚴峻結構性財務擠壓。</p>
+                        </div>
+                        <div class="bg-space-950/70 p-3.5 rounded-lg border border-slate-800">
+                            <div class="font-mono text-neon-amber text-lg font-bold">TVBS 首度虧損</div>
+                            <div class="font-bold text-white mt-0.5">縮編約 45 個傳統職位</div>
+                            <p class="text-slate-400 mt-1">即便身為傳統與數位新聞觸及雙冠王，仍因獲利驟降被迫縮編採訪、剪輯與攝影人力。</p>
+                        </div>
+                        <div class="bg-space-950/70 p-3.5 rounded-lg border border-slate-800">
+                            <div class="font-mono text-neon-cyan text-lg font-bold">公廣集團 (公視/華視)</div>
+                            <div class="font-bold text-white mt-0.5">AI 口述影像 vs. 預算凍結</div>
+                            <p class="text-slate-400 mt-1">公視獲 nDX 獎助啟動「AI 輔助新聞口述影像」實踐平權，卻遭立院在野黨團凍結 1/4 預算長達半年。</p>
+                        </div>
+                        <div class="bg-space-950/70 p-3.5 rounded-lg border border-slate-800">
+                            <div class="font-mono text-neon-purple text-lg font-bold">組織技術斷層</div>
+                            <div class="font-bold text-white mt-0.5">停留在個人零散工具</div>
+                            <p class="text-slate-400 mt-1">多數商業媒體僅零散使用 ChatGPT/NotebookLM，缺乏系統性重構採編播流程能力；中央社亦飽受侵權複製之苦。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 溯源三層防禦與版權三角新秩序 -->
+                <div class="hud-card rounded-xl p-5 lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                            2027 信任溯源三層防禦標準
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-3">因應社群平台轉碼常剝離 C2PA 憑證之技術斷點，媒體須同步部署：</p>
+                        <ul class="space-y-2 text-xs text-slate-200">
+                            <li class="flex items-start gap-2 bg-space-950/60 p-2.5 rounded-lg border border-emerald-500/20">
+                                <span class="font-mono text-emerald-400 font-bold">L1</span>
+                                <span><strong>檔案層 C2PA 2.4 憑證：</strong>Canon EOS R1/R5 II、Sony、Nikon、Pixel 拍攝端寫入 + Adobe 編輯保留。</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-space-950/60 p-2.5 rounded-lg border border-neon-cyan/20">
+                                <span class="font-mono text-neon-cyan font-bold">L2</span>
+                                <span><strong>內容層抗壓縮隱形浮水印：</strong>如 Google SynthID，抵抗截圖與二次壓縮。</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-space-950/60 p-2.5 rounded-lg border border-neon-purple/20">
+                                <span class="font-mono text-neon-purple font-bold">L3</span>
+                                <span><strong>編輯室原始檔與查證留存：</strong>滿足歐盟執法與平台停權申訴舉證。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 text-xs text-slate-300">
+                        <strong class="text-neon-purple">版權與勞資三角新秩序：</strong>訴訟劃界（迪士尼/環球告 Midjourney & MiniMax）、授權收編（MPA-字節跳動協議、Google 400家新聞授權）、同工同酬（SAG-AFTRA 2026 新約要求 AI 數位替身與真人同酬）。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 06 2027-2029 技術堆疊與行動藍圖 ==================== -->
+        <section id="roadmap" class="scroll-mt-20 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-neon-purple/30 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-neon-purple tracking-widest">MODULE 06 // 2027–2029 ARCHITECTURE & BLUEPRINT</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">未來技術四層堆疊、五大預測與戰略行動藍圖</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-space-800/80 px-3 py-1 rounded-full border border-slate-700">2027–2029 戰略預測</span>
+            </div>
+
+            <!-- Mermaid 架構圖 2：2027-2029 四層技術堆疊與人類回饋閉環 -->
+            <div class="hud-card rounded-xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-neon-purple"></i>
+                            2027–2029 影音傳播媒體 AI 四層技術堆疊與人類回饋閉環
+                        </h3>
+                        <p class="text-xs text-slate-400">從底層擷取與世界模型，經代理協作與溯源護盾，直達智慧分發與互動變現（Mermaid 系統架構圖）</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-neon-cyan border border-neon-cyan/40 px-2 py-0.5 rounded">MERMAID ARCHITECTURE</span>
+                </div>
+                <div class="mermaid bg-space-950/60 rounded-lg border border-slate-800/80">
+flowchart BT
+    subgraph L1["第一層：擷取與多模型生成底座"]
+        direction LR
+        L1A["C2PA 硬體攝影機"]
+        L1B["多模型按鏡頭路由"]
+        L1C["3D/4D 高斯潑濺與世界模型"]
+    end
+
+    subgraph L2["第二層：代理型協作與混合製作"]
+        direction LR
+        L2A["代理型剪輯與品管 QC"]
+        L2B["即時雲端特效與 360° 重播"]
+        L2C["AI 混合多語系配音"]
+    end
+
+    subgraph L3["第三層：溯源認證與合規護盾"]
+        direction LR
+        L3A["C2PA 2.4 加密憑證"]
+        L3B["多層抗壓縮隱形浮水印"]
+        L3C["跨區 AI 透明揭露合規"]
+    end
+
+    subgraph L4["第四層：智慧分發與互動變現"]
+        direction LR
+        L4A["CTV 與社群動態廣告"]
+        L4B["OTT 超個人化推薦引擎"]
+        L4C["互動式串流與世界體驗"]
+    end
+
+    FEEDBACK(["人類編輯決策與商業成效回饋閉環<br/>Human-in-the-Loop & Outcome ROI"])
+
+    L1 ==> L2
+    L2 ==> L3
+    L3 ==> L4
+    L4 -.->|歸因數據與受眾信任回饋| FEEDBACK
+    FEEDBACK -.->|策略調優與編審把關| L1
+    FEEDBACK -.-> L2
+
+    style L1 fill:#0b132b,stroke:#3b82f6,stroke-width:2px,color:#93c5fd
+    style L2 fill:#15133c,stroke:#a855f7,stroke-width:2px,color:#d8b4fe
+    style L3 fill:#062c2b,stroke:#10b981,stroke-width:2px,color:#6ee7b7
+    style L4 fill:#1f1135,stroke:#00f0ff,stroke-width:2px,color:#67e8f9
+    style FEEDBACK fill:#3b0764,stroke:#ff2a85,stroke-width:2px,color:#fbcfe8
+                </div>
+            </div>
+
+            <!-- 五大未來方向預測卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="hud-card rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                            <span class="text-neon-cyan font-bold">預測 01</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">高確定性 2027</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">多模型路由 + 代理型管線常態化</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">多模型閘道成標配；代理 AI 接管廣告競價、毛片檢視與 QC，步驟級合規權限控管成 IT 新核心。</p>
+                    </div>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                            <span class="text-neon-purple font-bold">預測 02</span>
+                            <span class="px-1.5 py-0.5 rounded bg-neon-purple/20 text-neon-purple">中高度 27–29</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">3D/4D 高斯潑濺與互動世界模型</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">單目影片即時重建 3D 場景壓低虛擬棚與體育重播門檻；Genie 3 等世界模型消融觀影與互動邊界。</p>
+                    </div>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                            <span class="text-emerald-400 font-bold">預測 03</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">高確定性 2027</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">可驗證真實性翻轉為品牌溢價</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">未標示合成內容遭降權停營利；具備 C2PA 硬體簽章與真人專家背書的影音將享有高單價 CTV 溢價。</p>
+                    </div>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                            <span class="text-neon-amber font-bold">預測 04</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">高確定性 2027</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">混合在地化引爆亞太跨語系變現</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">亞太 CAGR 29.4% + 全球微短劇破 78 億美元，台灣與日韓原創 IP 可實現「首發同步多語上線」。</p>
+                    </div>
+                </div>
+
+                <div class="hud-card rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                            <span class="text-neon-pink font-bold">預測 05</span>
+                            <span class="px-1.5 py-0.5 rounded bg-neon-purple/20 text-neon-purple">中高度 27–28</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-2">流量斷崖後的集體授權與共構基建</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">對抗搜尋導流下滑逾四成，新聞業走向集體語料議價分潤，並由公廣或聯盟共構事實查核與 AI 基建。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式利害關係人戰略行動藍圖（含可勾選 Checklist） -->
+            <div class="hud-card hud-corner rounded-xl p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">2027 各類影音媒體利害關係人戰略行動藍圖</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">選擇您的組織角色，檢視核心機會、結構風險，並可點擊行動清單進行導入自我檢核</p>
+                    </div>
+                    <div id="role-tabs" class="flex flex-wrap gap-2 text-xs font-mono">
+                        <!-- JS 動態生成角色 Tab -->
+                    </div>
+                </div>
+
+                <div id="role-content" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- JS 動態渲染內容 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾結語 -->
+        <footer class="border-t border-slate-800 pt-8 pb-12 text-center space-y-3">
+            <div class="max-w-3xl mx-auto text-sm text-slate-300 leading-relaxed italic">
+                「2027 年影音傳播媒體的競爭勝負，不再取決於誰能用 AI 產出最多影片，而在於誰能駕馭合理的單位算力成本、串聯高效率的多模型與代理型工作流，同時在 AI 垃圾內容橫行的雜訊時代，向閱聽眾與廣告主證明自身的可驗證真實性與不可替代的人類價值。」
+            </div>
+            <div class="text-xs font-mono text-slate-500 pt-2">
+                INTERACTIVE INTELLIGENCE DASHBOARD // BASED ON《2027年全球與台灣影音傳播媒體AI應用大趨勢》REPORT (2026.12)
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // ==================== 初始化圖示與 Mermaid ====================
+        lucide.createIcons();
+
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            securityLevel: 'loose',
+            fontFamily: '"Noto Sans TC", "JetBrains Mono", sans-serif',
+            themeVariables: {
+                darkMode: true,
+                background: '#060d1f',
+                primaryColor: '#0c1833',
+                primaryTextColor: '#f8fafc',
+                primaryBorderColor: '#00f0ff',
+                lineColor: '#38bdf8',
+                secondaryColor: '#1e1b4b',
+                tertiaryColor: '#0f172a',
+                fontSize: '13px'
+            }
+        });
+
+        // ==================== 行動端選單與滾動進度條 ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+        });
+
+        // ==================== Chart.js 全域科幻樣式設定 ====================
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = '"Noto Sans TC", "JetBrains Mono", sans-serif';
+        Chart.defaults.borderColor = 'rgba(0, 240, 255, 0.1)';
+
+        const sciFiTooltip = {
+            backgroundColor: 'rgba(6, 13, 31, 0.95)',
+            titleColor: '#00f0ff',
+            bodyColor: '#f1f5f9',
+            borderColor: 'rgba(0, 240, 255, 0.45)',
+            borderWidth: 1,
+            padding: 10,
+            cornerRadius: 8,
+            displayColors: true
+        };
+
+        // ---------- 圖表 1A: 全球媒體與娛樂 AI 市場規模估值 ----------
+        new Chart(document.getElementById('chartMarketSize'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Grand View\n(CAGR 20.5%)',
+                    'Research & Mkts\n(CAGR 25.0%)',
+                    'IMARC Group\n(CAGR 20.79%)',
+                    'Straits Research\n(CAGR 26.12%)',
+                    'SNS Insider\n(CAGR 25.26%)'
+                ],
+                datasets: [
+                    {
+                        label: '2026 年估值 (USD B)',
+                        data: [43.1, 35.77, 30.7, 30.32, null],
+                        backgroundColor: 'rgba(0, 240, 255, 0.8)',
+                        borderColor: '#00f0ff',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    },
+                    {
+                        label: '2025 年基準 (USD B)',
+                        data: [33.7, null, 24.2, 24.04, 28.2],
+                        backgroundColor: 'rgba(168, 85, 247, 0.55)',
+                        borderColor: '#a855f7',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        ...sciFiTooltip,
+                        callbacks: {
+                            label: ctx => ctx.raw ? `${ctx.dataset.label}: $${ctx.raw}B` : `${ctx.dataset.label}: 未單獨揭露`
+                        }
+                    },
+                    legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 50,
+                        grid: { color: 'rgba(0, 240, 255, 0.08)' },
+                        ticks: { callback: v => '$' + v + 'B' }
+                    },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ---------- 圖表 1B: 企業價值鏈導入率 (可切換長條圖/雷達圖) ----------
+        let valueChainChart = null;
+        function renderValueChainChart(type = 'bar') {
+            if (valueChainChart) valueChainChart.destroy();
+            const isRadar = type === 'radar';
+            valueChainChart = new Chart(document.getElementById('chartValueChain'), {
+                type: type,
+                data: {
+                    labels: ['需求創造 (行銷銷售)', '方向制定 (策略研發)', '支援服務 (財務/IT/HR)', '需求履約 (供應鏈營運)'],
+                    datasets: [
+                        {
+                            label: '全球領先者',
+                            data: [44, 44, 42, 41],
+                            backgroundColor: isRadar ? 'rgba(0, 240, 255, 0.25)' : 'rgba(0, 240, 255, 0.85)',
+                            borderColor: '#00f0ff',
+                            borderWidth: 2,
+                            borderRadius: isRadar ? 0 : 4
+                        },
+                        {
+                            label: '全球其他企業',
+                            data: [30, 34, 29, 27],
+                            backgroundColor: isRadar ? 'rgba(168, 85, 247, 0.25)' : 'rgba(168, 85, 247, 0.75)',
+                            borderColor: '#a855f7',
+                            borderWidth: 2,
+                            borderRadius: isRadar ? 0 : 4
+                        },
+                        {
+                            label: '香港/區域其他企業',
+                            data: [22, 23, 23, 22],
+                            backgroundColor: isRadar ? 'rgba(148, 163, 184, 0.2)' : 'rgba(148, 163, 184, 0.45)',
+                            borderColor: '#94a3b8',
+                            borderWidth: 1.5,
+                            borderRadius: isRadar ? 0 : 4
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: isRadar ? 'x' : 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            ...sciFiTooltip,
+                            callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` }
+                        },
+                        legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } }
+                    },
+                    scales: isRadar ? {
+                        r: {
+                            beginAtZero: true,
+                            max: 50,
+                            grid: { color: 'rgba(0, 240, 255, 0.15)' },
+                            angleLines: { color: 'rgba(0, 240, 255, 0.15)' },
+                            pointLabels: { color: '#e2e8f0', font: { size: 11 } },
+                            ticks: { display: false }
+                        }
+                    } : {
+                        x: {
+                            beginAtZero: true,
+                            max: 50,
+                            grid: { color: 'rgba(0, 240, 255, 0.08)' },
+                            ticks: { callback: v => v + '%' }
+                        },
+                        y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+        renderValueChainChart('bar');
+
+        const btnValueBar = document.getElementById('btnValueBar');
+        const btnValueRadar = document.getElementById('btnValueRadar');
+        btnValueBar.addEventListener('click', () => {
+            renderValueChainChart('bar');
+            btnValueBar.className = 'px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan font-bold transition';
+            btnValueRadar.className = 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition';
+        });
+        btnValueRadar.addEventListener('click', () => {
+            renderValueChainChart('radar');
+            btnValueRadar.className = 'px-2.5 py-1 rounded bg-neon-cyan/20 text-neon-cyan font-bold transition';
+            btnValueBar.className = 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition';
+        });
+
+        // ---------- 圖表 2A: 美國數位影音廣告支出趨勢 ----------
+        new Chart(document.getElementById('chartAdSpend'), {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025', '2026E (+11%)'],
+                datasets: [{
+                    label: '數位影音廣告總支出 (USD B)',
+                    data: [39.0, 47.2, 54.0, 63.8, 73.6, 81.9],
+                    backgroundColor: ctx => ctx.dataIndex === 5 ? 'rgba(0, 240, 255, 0.9)' : 'rgba(59, 130, 246, 0.55)',
+                    borderColor: ctx => ctx.dataIndex === 5 ? '#00f0ff' : '#3b82f6',
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `總支出: $${ctx.raw}B` } }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 90, ticks: { callback: v => '$' + v + 'B' } },
+                    x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+                }
+            }
+        });
+
+        // ---------- 圖表 2B: 2026E 三大管道拆解 ----------
+        new Chart(document.getElementById('chartAdChannels'), {
+            type: 'doughnut',
+            data: {
+                labels: ['社群影音 (含YouTube) $31.9B', '聯網電視 (CTV) $29.3B', '線上影音 (OLV) $20.7B'],
+                datasets: [{
+                    data: [31.9, 29.3, 20.7],
+                    backgroundColor: ['rgba(0, 240, 255, 0.85)', 'rgba(168, 85, 247, 0.85)', 'rgba(16, 185, 129, 0.8)'],
+                    borderColor: '#060d1f',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: { position: 'right', labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 10 } },
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `${ctx.label} (${((ctx.raw / 81.9) * 100).toFixed(1)}%)` } }
+                }
+            }
+        });
+
+        // ---------- 圖表 2C: 代理型 AI 導入鴻溝 ----------
+        new Chart(document.getElementById('chartAgenticGap'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    '創意測試、篩選與優化 (+27pp)',
+                    '成效分析與商業洞察 (+37pp)',
+                    '廣告版位發掘與品質評估 (+33pp)',
+                    '媒體前期規劃 Pre-planning (+20pp)'
+                ],
+                datasets: [
+                    {
+                        label: '大型買家 (≥$50M)',
+                        data: [68, 67, 63, 58],
+                        backgroundColor: 'rgba(0, 240, 255, 0.85)',
+                        borderColor: '#00f0ff',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    },
+                    {
+                        label: '中小型買家 (<$50M)',
+                        data: [41, 30, 30, 38],
+                        backgroundColor: 'rgba(168, 85, 247, 0.65)',
+                        borderColor: '#a855f7',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } },
+                    legend: { position: 'top', labels: { color: '#cbd5e1', boxWidth: 12 } }
+                },
+                scales: {
+                    x: { beginAtZero: true, max: 80, ticks: { callback: v => v + '%' } },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ---------- 圖表 3A: AI 影片生成 API 每秒定價對比 (支援區間) ----------
+        new Chart(document.getElementById('chartApiPricing'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Google Veo 3.1 Lite (原生音訊)',
+                    'Gemini Omni Flash (原生音訊)',
+                    'Grok Imagine Video 1.5 (原生音訊)',
+                    'Google Veo 3.1 Fast (原生音訊)',
+                    'Sora 2 (已下線/720p無音訊)',
+                    'Runway Gen-4.5 API (影格控制)',
+                    'Google Veo 3.1 Standard (4K區間)',
+                    'Sora 2 Pro (已停服區間)'
+                ],
+                datasets: [{
+                    label: 'API 定價 (美元/秒)',
+                    data: [
+                        [0, 0.05],
+                        [0, 0.07],
+                        [0, 0.08],
+                        [0, 0.10],
+                        [0, 0.10],
+                        [0, 0.12],
+                        [0.10, 0.60],
+                        [0.30, 0.70]
+                    ],
+                    backgroundColor: ctx => {
+                        if (ctx.dataIndex === 4 || ctx.dataIndex === 7) return 'rgba(148, 163, 184, 0.45)';
+                        if (ctx.dataIndex === 6) return 'rgba(168, 85, 247, 0.8)';
+                        return 'rgba(0, 240, 255, 0.8)';
+                    },
+                    borderColor: ctx => {
+                        if (ctx.dataIndex === 4 || ctx.dataIndex === 7) return '#94a3b8';
+                        if (ctx.dataIndex === 6) return '#a855f7';
+                        return '#00f0ff';
+                    },
+                    borderWidth: 1.5,
+                    borderRadius: 4,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...sciFiTooltip,
+                        callbacks: {
+                            label: ctx => {
+                                const [min, max] = ctx.raw;
+                                return min === 0 ? `單價: $${max.toFixed(2)} / 秒` : `區間: $${min.toFixed(2)} – $${max.toFixed(2)} / 秒`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { beginAtZero: true, max: 0.80, ticks: { callback: v => '$' + v.toFixed(2) } },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ---------- 圖表 3B: 多語系在地化每分鐘成本區間 (Log Scale) ----------
+        new Chart(document.getElementById('chartDubbingCost'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    '自助式 AI 配音工具',
+                    'AI 翻譯字幕 + 人工審校',
+                    'AI 草擬字幕 + 專業編輯',
+                    '託管式 AI 混合配音 (主流折衷)',
+                    '非對嘴真人旁白 Voiceover',
+                    '專業真人對嘴 (基礎至高階)',
+                    '專業真人對嘴 (影視級成品)'
+                ],
+                datasets: [{
+                    label: '成本區間 (美元/分鐘)',
+                    data: [
+                        [0.5, 2.7],
+                        [1, 4],
+                        [10, 25],
+                        [20, 150],
+                        [50, 400],
+                        [30, 100],
+                        [200, 2000]
+                    ],
+                    backgroundColor: ctx => {
+                        if (ctx.dataIndex === 0) return 'rgba(16, 185, 129, 0.8)';
+                        if (ctx.dataIndex === 3) return 'rgba(0, 240, 255, 0.9)';
+                        if (ctx.dataIndex < 3) return 'rgba(59, 130, 246, 0.75)';
+                        return 'rgba(245, 158, 11, 0.8)';
+                    },
+                    borderColor: '#060d1f',
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...sciFiTooltip,
+                        callbacks: {
+                            label: ctx => `每分鐘成本: $${ctx.raw[0]} – $${ctx.raw[1]}`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'logarithmic',
+                        min: 0.4,
+                        max: 3000,
+                        ticks: {
+                            callback: v => [0.5, 2, 10, 50, 200, 1000, 2000].includes(v) ? '$' + v : ''
+                        }
+                    },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ---------- 圖表 4A: 短影音平台 AI 垃圾內容占比 ----------
+        new Chart(document.getElementById('chartAiSlop'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'TikTok 新用戶前500推薦',
+                    'YT Shorts 新用戶前500推薦',
+                    'TikTok 兒童分類 (重災區)',
+                    'TikTok 科學與教育分類',
+                    'TikTok 健康分類',
+                    'TikTok 歷史分類',
+                    'TikTok 健身分類 (淨土)',
+                    'TikTok 音樂分類 (淨土)',
+                    'TikTok 時尚分類 (淨土)'
+                ],
+                datasets: [{
+                    label: 'AI 垃圾內容占比 (%)',
+                    data: [59.0, 21.0, 57.4, 35.0, 33.8, 33.5, 1.6, 1.5, 1.3],
+                    backgroundColor: ctx => {
+                        if (ctx.dataIndex === 1) return 'rgba(245, 158, 11, 0.85)';
+                        if (ctx.dataIndex >= 6) return 'rgba(0, 240, 255, 0.85)';
+                        return 'rgba(255, 42, 133, 0.85)';
+                    },
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `AI 垃圾內容占比: ${ctx.raw}%` } }
+                },
+                scales: {
+                    x: { beginAtZero: true, max: 70, ticks: { callback: v => v + '%' } },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ---------- 圖表 4B: 各年齡層 AI 聊天機器人看新聞比例 ----------
+        new Chart(document.getElementById('chartNewsAge'), {
+            type: 'bar',
+            data: {
+                labels: ['18–24歲', '25–34歲', '35–44歲', '45–54歲', '55歲以上'],
+                datasets: [{
+                    label: '每週使用率 (%)',
+                    data: [17, 15, 11, 8, 5],
+                    backgroundColor: ['rgba(0, 240, 255, 0.9)', 'rgba(0, 240, 255, 0.72)', 'rgba(59, 130, 246, 0.7)', 'rgba(168, 85, 247, 0.65)', 'rgba(148, 163, 184, 0.5)'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `每週使用率: ${ctx.raw}%` } }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 22, ticks: { callback: v => v + '%' } },
+                    x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+                }
+            }
+        });
+
+        // ---------- 圖表 4C: AI 新聞與整體新聞信任度基準 ----------
+        new Chart(document.getElementById('chartNewsTrust'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'AI 聊天機器人使用者',
+                    '全球整體新聞 (基準線)',
+                    '全球對 AI 新聞信任度',
+                    '非 AI 使用者信任度',
+                    '英國對 AI 新聞 (最低)'
+                ],
+                datasets: [{
+                    label: '信任度 (%)',
+                    data: [44, 37, 20, 17, 6],
+                    backgroundColor: [
+                        'rgba(0, 240, 255, 0.8)',
+                        'rgba(148, 163, 184, 0.65)',
+                        'rgba(255, 42, 133, 0.9)',
+                        'rgba(255, 42, 133, 0.6)',
+                        'rgba(239, 68, 68, 0.5)'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { ...sciFiTooltip, callbacks: { label: ctx => `信任度: ${ctx.raw}%` } }
+                },
+                scales: {
+                    x: { beginAtZero: true, max: 50, ticks: { callback: v => v + '%' } },
+                    y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+            }
+        });
+
+        // ==================== 互動式主流模型矩陣表格 ====================
+        const modelData = [
+            {
+                name: 'Google Veo 3.1',
+                vendor: 'Google',
+                strength: '單次生成原生 4K 畫質與同步音訊，深度整合 YouTube Studio、Google Ads 與雲端生態',
+                pricing: 'API $0.05–$0.60/秒 (分 Lite/Fast/Standard)；Flow 月費 $7.99 起',
+                positioning: '高階品牌廣告、商業宣傳片與跨平台原生音畫主鏡頭',
+                category: 'flagship'
+            },
+            {
+                name: 'Kling 3.0 / 4.0 (可靈)',
+                vendor: 'Kling AI',
+                strength: '物理動態與電影級畫面性價比突出，新版本已補齊原生音訊能力',
+                pricing: '免費方案或月費 $10 起點數訂閱制',
+                positioning: '高產量社群短影音、微短劇與每日高頻更新內容管線',
+                category: 'volume'
+            },
+            {
+                name: 'Runway Gen-4 / 4.5',
+                vendor: 'Runway',
+                strength: '影格級 (Frame-level) 精細調度與運鏡控制，便於既有後製修片，整合多模型統一 API',
+                pricing: 'API 約 $0.12/秒；訂閱月費 $15 起',
+                positioning: '專業影視工作室後製修改鏡頭、VFX 整合與預覽分鏡',
+                category: 'flagship'
+            },
+            {
+                name: 'Seedance 2.0 / 2.5',
+                vendor: '創意控制導向陣營',
+                strength: '強調創意控制力與高成長動能；字節跳動於 2026/8 與 MPA 達成智財保護合作',
+                pricing: '多模型平台與企業 API 按量計價',
+                positioning: '創意敘事短片、品牌互動內容與合規商業素材製作',
+                category: 'open'
+            },
+            {
+                name: 'Gemini Omni Flash / Grok Imagine 1.5',
+                vendor: 'Google / xAI',
+                strength: '兼具原生音訊與極低單價，為 Sora API 下線後具成本優勢的開發者替代選項',
+                pricing: '分別為 $0.07/秒 與 $0.08/秒（均含原生音訊）',
+                positioning: '規模化自動生成短影音素材、新聞視覺輔助與程式化廣告變體',
+                category: 'volume'
+            },
+            {
+                name: 'CogVideoX-3 / Wan 3.0',
+                vendor: 'Z.ai / 開源社群',
+                strength: '支援固定單次計價或開源模型部署，有效降低單一雲端廠商鎖定風險',
+                pricing: 'CogVideoX-3 牌價 $0.20/次（第三方閘道低至 $0.08）',
+                positioning: '重視內部資料掌控的媒體工作流、低成本固定時長短片批次生成',
+                category: 'open'
+            }
+        ];
+
+        function renderModelTable(filter = 'all') {
+            const tbody = document.getElementById('model-table-body');
+            const filtered = filter === 'all' ? modelData : modelData.filter(m => m.category === filter);
+            tbody.innerHTML = filtered.map(m => `
+                <tr class="hover:bg-neon-cyan/5 transition">
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">${m.name}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-neon-cyan">${m.vendor}</td>
+                    <td class="py-3 px-4 text-xs leading-relaxed">${m.strength}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-neon-amber">${m.pricing}</td>
+                    <td class="py-3 px-4 text-xs text-slate-200">${m.positioning}</td>
+                </tr>
+            `).join('');
+        }
+        renderModelTable('all');
+
+        document.querySelectorAll('.model-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.model-filter-btn').forEach(b => {
+                    b.className = 'model-filter-btn px-3 py-1.5 rounded-lg bg-space-950 text-slate-400 border border-slate-700 hover:text-white';
+                });
+                btn.className = 'model-filter-btn px-3 py-1.5 rounded-lg bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/50 font-bold';
+                renderModelTable(btn.dataset.filter);
+            });
+        });
+
+        // ==================== 互動式五大法域合規雷達 ====================
+        const complianceData = [
+            {
+                id: 'eu',
+                label: '🇪🇺 歐盟 (EU)',
+                law: '《人工智慧法案》(EU AI Act) 第 50 條透明義務與實務守則',
+                timeline: '2026/08/02 全面生效；既有模型機器可讀標記寬限期已於 2026/12/02 屆滿。',
+                obligations: '1) 供應商嵌入抗壓縮與截圖之多層機器可讀浮水印並提供免費偵測工具；2) 部署者於「首次接觸時」揭露深偽影音；3) 公共利益 AI 文本須標示（經實質真人編審且有人負編輯責任者除外）。',
+                penalty: '最高罰款 1,500 萬歐元或全球年營業額 3%（取高者；中小企業取低者）；境外業者面向歐盟受眾亦受管轄。'
+            },
+            {
+                id: 'cn',
+                label: '🇨🇳 中國大陸',
+                law: '國家網信辦 (CAC)《人工智慧生成合成內容標識辦法》',
+                timeline: '2025/09/01 生效，2026 年全面強化跨產業（含廣告素材）執法。',
+                obligations: '強制要求「顯式標示（人眼可見）」與「隱式標示（中繼資料浮水印）」並行；規範平台匯出保留責任及 6 個月日誌保存規定，嚴禁移除或竄改標識。',
+                penalty: '違規廣告與未標示合成影音面臨下架與行政處罰，AI 生成廣告素材須綁定品牌中繼資訊。'
+            },
+            {
+                id: 'kr',
+                label: '🇰🇷 韓國',
+                law: '《人工智慧基本法》(AI Basic Act) 及施行細則',
+                timeline: '2026/01/22 生效（亞洲首部全面性國家級 AI 專法）。',
+                obligations: '規範高影響力 AI 之風險評估、在地代表人指定，以及對生成式 AI 內容之透明揭露與標示義務。',
+                penalty: '與歐盟風險分級監理邏輯接軌，顯著提高跨國 AI 工具與媒體服務在韓國落地之合規門檻。'
+            },
+            {
+                id: 'us',
+                label: '🇺🇸 美國',
+                law: '聯邦《TAKE IT DOWN Act》(Pub. L. 119-12)',
+                timeline: '2025/05/19 簽署，2026 年由聯邦貿易委員會 (FTC) 啟動移除執法。',
+                obligations: '尚無聯邦層級統一 AI 標示專法，但將未經同意之 AI 深偽私密影像入罪化，並強制平台接獲通知後限期移除。',
+                penalty: '兼具刑事責任與 FTC 平台監管執法，促使美國影音平台全面強化深偽防禦與年齡驗證機制。'
+            },
+            {
+                id: 'tw',
+                label: '🇹🇼 台灣',
+                law: '《人工智慧基本法》、數發部風險分類框架、NCC 廣電製播新聞應用 AI 指引',
+                timeline: '基本法 2026/01/14 公布施行；數發部 2026/07/07 公布風險框架；NCC 依第 16 條第 2 項訂定指引。',
+                obligations: '明定國科會為主管機關；NCC 針對廣電事業製播新聞使用 AI 生成影像建立自律編審管控機制，數發部推進透明合規準則。',
+                penalty: '目前採基本法框架搭配各部會次級指引與產業自律，2027 年預期向具體深偽標示與著作權議價法制推進。'
+            }
+        ];
+
+        const regionTabs = document.getElementById('region-tabs');
+        const regionDetail = document.getElementById('region-detail');
+
+        function renderRegion(id) {
+            const item = complianceData.find(r => r.id === id);
+            regionTabs.innerHTML = complianceData.map(r => `
+                <button onclick="renderRegion('${r.id}')" class="px-3 py-1.5 rounded-lg border transition ${
+                    r.id === id
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 font-bold shadow-[0_0_12px_rgba(16,185,129,0.25)]'
+                        : 'bg-space-950 text-slate-400 border-slate-700 hover:text-white'
+                }">${r.label}</button>
+            `).join('');
+
+            regionDetail.innerHTML = `
+                <div class="space-y-2">
+                    <div class="text-[11px] font-mono text-neon-cyan uppercase">核心法規與生效時程</div>
+                    <div class="text-sm font-bold text-white">${item.law}</div>
+                    <div class="text-xs text-slate-300 bg-space-900/90 p-2.5 rounded-lg border border-slate-800">${item.timeline}</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-[11px] font-mono text-emerald-400 uppercase">對影音媒體核心強制義務</div>
+                    <p class="text-xs text-slate-200 leading-relaxed">${item.obligations}</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-[11px] font-mono text-neon-pink uppercase">罰則與執法重點</div>
+                    <p class="text-xs text-slate-200 leading-relaxed bg-neon-pink/5 p-3 rounded-lg border border-neon-pink/25">${item.penalty}</p>
+                </div>
+            `;
+        }
+        renderRegion('eu');
+
+        // ==================== 互動式四大角色戰略行動藍圖 ====================
+        const stakeholderData = [
+            {
+                id: 'broadcast',
+                name: '廣電與新聞媒體',
+                subtitle: '含台灣電視台、報社與公廣集團',
+                opportunity: 'AI 混合多語發行、資訊平權輔助（如口述影像/字幕）、高公信力溯源新聞溢價與智慧電視 (Smart TV) 影音觸及。',
+                risk: '傳統廣告持續衰退、AI 搜尋預期造成流量斷崖 (>40%)、未揭露 AI 引發信任崩解與組織技術斷層。',
+                actions: [
+                    '導入「人類編審責任制」與透明揭露規範，對接台灣 NCC 指引與歐盟第 50 條標準，並逐步導入 C2PA 採編驗證鏈。',
+                    '將 AI 從個人工具升級為編輯室系統重塑（自動化逐字稿、資料查核與影音資產檢索），積極參與跨媒體共享基建。',
+                    '布局 GEO/AEO 結構化內容與會員直接關係，同時透過公協會推進 AI 訓練語料集體議價與授權分潤。'
+                ]
+            },
+            {
+                id: 'ott',
+                name: 'OTT 串流與影視製作',
+                subtitle: '串流平台、影視工作室與製片商',
+                opportunity: '後製 VFX 與技術品管提速（估計省 40–60 天）、AI 混合配音擴大海外變現、AVOD 與超個人化推薦提升留存。',
+                risk: '未授權模型引發版權訴訟與完片擔保失效、工會同酬與勞資爭議、LED 虛擬棚臨場變更造成預算暴衝（日增 1.5–3 萬美元）。',
+                actions: [
+                    '採行「多模型 API 路由」與權利鏈（Chain of Title）稽核，限定商業製作採用具乾淨授權訓練資料之工具。',
+                    '將混合配音工作流前移至定剪（Picture Lock）即同步啟動，搶攻亞太與歐美多語同步上架商機。',
+                    '在 AVOD 與 CTV 版位強化透明量測與成效歸因，回應廣告買家對外部 CTV 版位品質的疑慮。'
+                ]
+            },
+            {
+                id: 'brand',
+                name: '品牌廣告主與代理商',
+                subtitle: '大型品牌、中小企業主與媒體代理商',
+                opportunity: '2027 年 43% 生成式 AI 廣告素材規模化測試、代理型 AI 自動化採購優化、AI 對話助理新廣告入口。',
+                risk: '投放「AI 垃圾感」素材遭 Z 世代封鎖反噬 (50%)、跨歐盟/中國大陸廣告未標示遭重罰、中小團隊工具整合斷裂。',
+                actions: [
+                    '建立「人類創意定調 + AI 規模變體」流程，嚴守歐盟與各國廣告 AI 標示紅線，避免低品質套版侵蝕品牌資產。',
+                    '大型品牌擴大代理型 AI 於創意測試與成效洞察的實戰部署；中小品牌優先導入與 DSP 深度整合且具 ROI 實證的套裝工具。',
+                    '依消費旅程階段差異化配置 CTV 與社群影音預算，並以品牌記憶度增量與實際商業轉換取代單純互動率指標。'
+                ]
+            },
+            {
+                id: 'creator',
+                name: '創作者 / YouTuber / MCN',
+                subtitle: '獨立創作者與多頻道聯播網',
+                opportunity: '風格化 AI 視覺美學（如黏土動畫拉升完播率）、低門檻 AI 自動配音跨國漲粉、結合個人實拍與 AI 特效打造差異化 IP。',
+                risk: '觸犯 YouTube 重複/套版/假專家紅線遭全頻道停營利、被 TikTok 反 AI 垃圾機制降權、純 AI 遭 Snapchat 斷絕推薦。',
+                actions: [
+                    '立即執行頻道稽核，淘汰無原創觀點之批次套版影片與敏感領域（醫療/財務/法律）AI 虛擬專家。',
+                    '主動開啟平台 AIGC 揭露標籤（本身不影響正常營利），養成留存原始腳本、實拍素材與查證紀錄習慣以備申訴。',
+                    '以「機器無法複製的真實經驗、實測判斷與鮮明美學風格」作為創作核心，讓 AI 回歸為剪輯、特效與多語配音加速器。'
+                ]
+            }
+        ];
+
+        const checkedState = {};
+        const roleTabs = document.getElementById('role-tabs');
+        const roleContent = document.getElementById('role-content');
+
+        function toggleCheck(key) {
+            checkedState[key] = !checkedState[key];
+            const activeRole = roleTabs.dataset.active || 'broadcast';
+            renderStakeholder(activeRole);
+        }
+
+        function renderStakeholder(id) {
+            roleTabs.dataset.active = id;
+            const role = stakeholderData.find(s => s.id === id);
+
+            roleTabs.innerHTML = stakeholderData.map(s => `
+                <button onclick="renderStakeholder('${s.id}')" class="px-3 py-1.5 rounded-lg border transition ${
+                    s.id === id
+                        ? 'bg-neon-purple/25 text-white border-neon-purple font-bold shadow-[0_0_12px_rgba(168,85,247,0.35)]'
+                        : 'bg-space-950 text-slate-400 border-slate-700 hover:text-white'
+                }">${s.name}</button>
+            `).join('');
+
+            const doneCount = role.actions.filter((_, idx) => checkedState[`${id}_${idx}`]).length;
+
+            roleContent.innerHTML = `
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-space-950/75 p-4 rounded-xl border border-emerald-500/30">
+                        <div class="text-xs font-mono text-emerald-400 mb-1 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 2027 核心機會點
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">${role.opportunity}</p>
+                    </div>
+                    <div class="bg-space-950/75 p-4 rounded-xl border border-neon-pink/30">
+                        <div class="text-xs font-mono text-neon-pink mb-1 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-neon-pink"></span> 最大結構性風險
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">${role.risk}</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-space-950/75 p-5 rounded-xl border border-neon-cyan/25 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <div class="text-xs font-mono text-neon-cyan uppercase">2027 三大優先行動清單（點擊檢核進度）</div>
+                                <div class="text-xs text-slate-400">${role.subtitle}</div>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40">
+                                準備度 ${doneCount} / 3
+                            </span>
+                        </div>
+                        <div class="space-y-3">
+                            ${role.actions.map((act, idx) => {
+                                const key = `${id}_${idx}`;
+                                const isDone = !!checkedState[key];
+                                return `
+                                    <button onclick="toggleCheck('${key}')" class="w-full text-left flex items-start gap-3 p-3 rounded-lg border transition ${
+                                        isDone
+                                            ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-100'
+                                            : 'bg-space-900/80 border-slate-800 hover:border-neon-cyan/40 text-slate-200'
+                                    }">
+                                        <span class="mt-0.5 w-5 h-5 rounded flex-shrink-0 flex items-center justify-center font-mono text-xs border ${
+                                            isDone ? 'bg-emerald-500 border-emerald-400 text-space-950 font-bold' : 'border-slate-600 text-slate-400'
+                                        }">${isDone ? '✓' : idx + 1}</span>
+                                        <span class="text-xs sm:text-sm leading-relaxed ${isDone ? 'line-through opacity-75' : ''}">${act}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        renderStakeholder('broadcast');
+    </script>
+</body>
+</html>
